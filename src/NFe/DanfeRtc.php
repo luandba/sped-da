@@ -992,7 +992,9 @@ class DanfeRtc extends Danfe
             return '';
         }
 
-        return number_format((float) $campo->nodeValue, 2, ',', '.');
+        $decimais = $tag === 'vUnCom' ? $this->vUnComCasasDec : 2;
+
+        return number_format((float) $campo->nodeValue, $decimais, ',', '.');
     }
 
     /**
@@ -1012,6 +1014,10 @@ class DanfeRtc extends Danfe
         if (empty($campo) || $campo->nodeValue === '') {
             return '';
         }
+        if ($tag === 'qCom') {
+            return number_format((float) $campo->nodeValue, $this->qComCasasDec, ',', '.');
+        }
+
         $texto = number_format((float) $campo->nodeValue, 4, ',', '.');
 
         return rtrim(rtrim($texto, '0'), ',');
